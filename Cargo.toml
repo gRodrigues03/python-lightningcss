@@ -12,4 +12,4 @@ browserslist-rs = "=0.19.0"
 cssparser = "=0.33.0"
 parcel_selectors = "=0.28.2"
 lightningcss = { version = "=1.0.0-alpha.68", features = ["browserslist"] }
-pyo3 = { version = "0.30.1", features = ["extension-module"] }
+pyo3 = { version = "0.30.1", features = ["extension-module", "abi3-py311"] }
