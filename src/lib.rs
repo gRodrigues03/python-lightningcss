@@ -1,5 +1,5 @@
 use lightningcss::stylesheet::{MinifyOptions, ParserOptions, PrinterOptions, StyleSheet};
-use lightningcss::targets::{Browsers, Targets};
+use lightningcss::targets::{Browsers, Features, Targets};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 
@@ -12,12 +12,14 @@ fn process_stylesheet(
     filename: &str,
     browsers_list: Option<Vec<String>>,
 ) -> PyResult<String> {
-    let targets = match browsers_list {
+    let mut targets = match browsers_list {
         Some(list) if !list.is_empty() => Browsers::from_browserslist(list)
             .map(Targets::from)
             .map_err(|e| PyValueError::new_err(format!("Invalid browsers_list: {e}")))?,
         _ => Targets::default(),
     };
+
+    targets.exclude |= Features::LightDark;
 
     let mut stylesheet = StyleSheet::parse(
         code,
