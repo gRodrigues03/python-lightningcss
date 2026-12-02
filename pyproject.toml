@@ -27,7 +27,7 @@ classifiers = [
 ]
 
 [project.urls]
-Source = "https://github.com/pydsigner/python-lightningcss"
+Source = "https://github.com/gRodrigues03/python-lightningcss"
 
 [dependency-groups]
 dev = [

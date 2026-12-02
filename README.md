@@ -1,6 +1,4 @@
-[![PyPI - Project Version](https://img.shields.io/pypi/v/lightningcss)](https://pypi.org/project/lightningcss)
-[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/lightningcss)](https://pypi.org/project/lightningcss)
-[![GitHub - Project License](https://img.shields.io/github/license/pydsigner/python-lightningcss)](https://github.com/pydsigner/python-lightningcss)
+[![GitHub - Project License](https://img.shields.io/github/license/gRodrigues03/python-lightningcss)](https://github.com/gRodrigues03/python-lightningcss)
 
 # python-lightningcss
 
@@ -12,16 +10,21 @@ or webpack](https://lightningcss.dev/docs.html) instead.
 
 ## Installation
 
-python-lightningcss includes wheels which can be installed for most platforms
-using pip:
+Choose a prebuilt wheel for your platform from [GitHub Releases](https://github.com/gRodrigues03/python-lightningcss/releases).
+The wheels support standard CPython 3.11 and later.
 
-    $ pip install lightningcss
+From the project that uses `lightningcss`, run `uv add --no-build` with the
+wheel's download URL. For Windows x64, once the `v0.3.1` release is available:
 
-Alternatively, python-lightningcss may be installed directly from source:
+```sh
+uv add --no-build "https://github.com/gRodrigues03/python-lightningcss/releases/download/v0.3.1/lightningcss-0.3.1-cp311-abi3-win_amd64.whl"
+```
 
-    $ pip install git+https://github.com/pydsigner/python-lightningcss
+If the download requires signing in to GitHub, save the wheel in your project
+and pass its local path to `uv add --no-build`.
 
-This will require that the Rust toolchain be installed.
+Pushing a tag such as `v0.3.1` starts the workflow. CI builds the Linux and
+Windows wheels and attaches them to a GitHub release once the tests pass.
 
 ## Usage
 
