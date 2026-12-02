@@ -73,5 +73,3 @@ The `filename` keyword parameter is only used for displaying error messages from
 the parser. When using `browsers_list`, lightningcss will try to transpile the
 code to be compatible with the specified
 [browserslist target](https://browsersl.ist/).
-
-All resources referenced via `@import` are resolved relative to the main file.
