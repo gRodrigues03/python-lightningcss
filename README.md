@@ -10,18 +10,34 @@ or webpack](https://lightningcss.dev/docs.html) instead.
 
 ## Installation
 
-Choose a prebuilt wheel for your platform from [GitHub Releases](https://github.com/gRodrigues03/python-lightningcss/releases).
-The wheels support standard CPython 3.11 and later.
+Add these settings to the `pyproject.toml` of the project that uses
+`lightningcss`. Point the index at a tag available on
+[GitHub Releases](https://github.com/gRodrigues03/python-lightningcss/releases),
+and match the dependency version to that tag.
 
-From the project that uses `lightningcss`, run `uv add --no-build` with the
-wheel's download URL. For Windows x64, once the `v0.3.1` release is available:
+```toml
+[project]
+requires-python = ">=3.11"
+dependencies = ["lightningcss==0.3.1"]
 
-```sh
-uv add --no-build "https://github.com/gRodrigues03/python-lightningcss/releases/download/v0.3.1/lightningcss-0.3.1-cp311-abi3-win_amd64.whl"
+[tool.uv]
+no-build-package = ["lightningcss"]
+
+[tool.uv.sources]
+lightningcss = { index = "lightningcss-releases" }
+
+[[tool.uv.index]]
+name = "lightningcss-releases"
+url = "https://github.com/gRodrigues03/python-lightningcss/releases/expanded_assets/v0.3.1"
+format = "flat"
+explicit = true
 ```
 
-If the download requires signing in to GitHub, save the wheel in your project
-and pass its local path to `uv add --no-build`.
+Run `uv sync` on either Windows or Linux. `uv` picks the matching prebuilt wheel
+for standard CPython 3.11 or later from the same release.
+
+If the release requires GitHub sign-in, download its `.whl` assets into `wheels/`
+in the consuming project and set the index URL to `"./wheels"`.
 
 Pushing a tag such as `v0.3.1` starts the workflow. CI builds the Linux and
 Windows wheels and attaches them to a GitHub release once the tests pass.
@@ -49,9 +65,7 @@ input_css = """
 output_css = lightningcss.process_stylesheet(
     input_css,
     filename="abc.css",
-    parser_flags = parser_flags,
     browsers_list = ['defaults'],
-    minify = True,
 )
 ```
 
@@ -59,16 +73,5 @@ The `filename` keyword parameter is only used for displaying error messages from
 the parser. When using `browsers_list`, lightningcss will try to transpile the
 code to be compatible with the specified
 [browserslist target](https://browsersl.ist/).
-
-This package also supports creating a CSS bundle where all `@import` rules are
-resolved into a single stylesheet:
-
-```py
-bundled_css = lightningcss.bundle_css(
-    "main.css",
-    browsers_list = ["defaults"],
-    minify = False,
-)
-```
 
 All resources referenced via `@import` are resolved relative to the main file.
