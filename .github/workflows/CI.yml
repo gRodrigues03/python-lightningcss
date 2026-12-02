@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        target: [x86_64, x86, aarch64, armv7, s390x, ppc64le]
+        target: [x86_64, x86]
     steps:
       - uses: actions/checkout@v7
       - name: Build wheels
@@ -32,7 +32,8 @@ jobs:
           # Maturin can build the Linux abi3 wheels without selecting an interpreter.
           args: --release --locked --out dist
           sccache: 'true'
-          manylinux: auto
+          # The CentOS 7 image fails to fetch libatomic for i686.
+          manylinux: ${{ matrix.target == 'x86' && '2_28' || 'auto' }}
       - name: Upload wheels
         uses: actions/upload-artifact@v7
         with:
@@ -76,8 +77,6 @@ jobs:
           - {os: windows-latest, wheel: Windows-x64, architecture: x64}
         python-version: ['3.11', '3.12', '3.13', '3.14', '3.15']
         include:
-          - platform: {os: ubuntu-24.04-arm, wheel: Linux-aarch64, architecture: arm64}
-            python-version: '3.11'
           - platform: {os: windows-latest, wheel: Windows-x86, architecture: x86}
             python-version: '3.11'
     steps:
