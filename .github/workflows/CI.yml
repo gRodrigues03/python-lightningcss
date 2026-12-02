@@ -25,15 +25,21 @@ jobs:
         target: [x86_64, x86]
     steps:
       - uses: actions/checkout@v7
+      - name: Set up Python for the Zig build
+        if: matrix.target == 'x86'
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.BUILD_PYTHON_VERSION }}
       - name: Build wheels
         uses: PyO3/maturin-action@v1
         with:
           target: ${{ matrix.target }}
           # Maturin can build the Linux abi3 wheels without selecting an interpreter.
-          args: --release --locked --out dist
+          args: --release --locked --out dist ${{ matrix.target == 'x86' && '--zig' || '' }}
           sccache: 'true'
-          # The CentOS 7 image fails to fetch libatomic for i686.
           manylinux: ${{ matrix.target == 'x86' && '2_28' || 'auto' }}
+          # Build i686 with Zig on the runner to avoid the container's libatomic setup.
+          container: ${{ matrix.target == 'x86' && 'off' || '' }}
       - name: Upload wheels
         uses: actions/upload-artifact@v7
         with:
